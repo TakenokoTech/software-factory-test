@@ -1,0 +1,8 @@
+name: test
+on: pull_request
+permissions: {}
+jobs:
+  "test":
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo '仮のCIです。本物のテストに置き換えてください'
