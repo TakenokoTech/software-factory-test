@@ -1,0 +1,11 @@
+"""売上の集計"""
+
+
+def average(values):
+    """平均値"""
+    return sum(values) / len(values)
+
+
+def largest(values):
+    """大きい順に3件"""
+    return sorted(values, reverse=True)[:3]
