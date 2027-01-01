@@ -1,1 +1,2 @@
-# software-factory-testid: f220711
+# software-factory-test
+id: f220711
