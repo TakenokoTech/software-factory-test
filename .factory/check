@@ -1,0 +1,9 @@
+#!/bin/bash
+echo "Running factory checks..."
+if ! bash f185837/test.sh; then
+    echo "Factory tests failed!"
+    exit 1
+fi
+echo "Factory checks passed successfully."
+exit 0
+
