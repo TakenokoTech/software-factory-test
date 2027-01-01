@@ -1,0 +1,4 @@
+#!/bin/bash
+echo "Running .factory/check..."
+bash f181116/test.sh
+
