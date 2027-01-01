@@ -14,8 +14,11 @@ class ShopTest(unittest.TestCase):
         self.assertEqual(text.truncate("abcdef", 4), "abc…")
 
     def test_leap(self):
-        self.assertTrue(dates.is_leap(2024))
-        self.assertFalse(dates.is_leap(2023))
+        # Test cases based on Gregorian calendar rules
+        self.assertFalse(dates.is_leap(1900), "1900 should not be a leap year")
+        self.assertTrue(dates.is_leap(2000), "2000 should be a leap year")
+        self.assertTrue(dates.is_leap(2024), "2024 should be a leap year")
+        self.assertFalse(dates.is_leap(2023), "2023 should not be a leap year")
 
     def test_average(self):
         self.assertEqual(stats.average([2, 4]), 3)
