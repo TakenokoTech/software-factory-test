@@ -1,0 +1,12 @@
+#!/bin/bash
+echo "Running FACT-52 tests..."
+bash software-factory-test/f181352/test.sh
+TEST_RESULT=$?
+
+if [ $TEST_RESULT -eq 0 ]; then
+    echo "All FACT-52 checks passed successfully."
+    exit 0
+else
+    echo "FACT-52 checks failed."
+    exit 1
+fi
