@@ -1,0 +1,14 @@
+#!/bin/bash
+echo "Running factory checks..."
+# Ensure the test script is executable
+chmod +x f190537/test.sh
+# Execute the test script
+bash f190537/test.sh
+check_exit_code=$?
+if [ $check_exit_code -eq 0 ]; then
+    echo "All checks passed successfully."
+else
+    echo "One or more checks failed."
+fi
+exit $check_exit_code
+
