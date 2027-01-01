@@ -7,8 +7,11 @@ class ShopTest(unittest.TestCase):
     def test_total(self):
         self.assertEqual(cart.total([{"name": "pen", "price": 100, "qty": 1}], 30), 70)
 
-    def test_slugify(self):
+    def test_slugify_single_space(self):
         self.assertEqual(text.slugify("Hello World"), "hello-world")
+
+    def test_slugify_multiple_spaces(self):
+        self.assertEqual(text.slugify("Hello   World"), "hello-world")
 
     def test_truncate(self):
         self.assertEqual(text.truncate("abcdef", 4), "abc…")
