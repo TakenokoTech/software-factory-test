@@ -14,7 +14,9 @@ class ShopTest(unittest.TestCase):
         self.assertEqual(text.truncate("abcdef", 4), "abc…")
 
     def test_leap(self):
+        self.assertTrue(dates.is_leap(2000))
         self.assertTrue(dates.is_leap(2024))
+        self.assertFalse(dates.is_leap(1900))
         self.assertFalse(dates.is_leap(2023))
 
     def test_average(self):
