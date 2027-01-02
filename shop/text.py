@@ -1,9 +1,13 @@
 """文字列の整形"""
+import re
 
 
 def slugify(title):
     """URLに使う文字列にする。小文字にして、区切りはハイフン"""
-    return title.strip().lower().replace(" ", "-")
+    # Replace sequences of whitespace with a single hyphen, then clean up multiple hyphens
+    s = re.sub(r'\s+', '-', title.lower())
+    s = re.sub(r'-+', '-', s).strip('-')
+    return s
 
 
 def truncate(text, limit):
