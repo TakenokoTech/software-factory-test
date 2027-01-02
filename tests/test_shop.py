@@ -10,6 +10,10 @@ class ShopTest(unittest.TestCase):
     def test_slugify(self):
         self.assertEqual(text.slugify("Hello World"), "hello-world")
 
+    def test_slugify_robust(self):
+        self.assertEqual(text.slugify("Title--With--Double--Hyphens!"), "title-with-double-hyphens")
+        self.assertEqual(text.slugify("Title   With   Spaces"), "title-with-spaces")
+
     def test_truncate(self):
         self.assertEqual(text.truncate("abcdef", 4), "abc…")
 
