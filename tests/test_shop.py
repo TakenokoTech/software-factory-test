@@ -23,3 +23,7 @@ class ShopTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+    def test_f140653_file_content(self):
+        with open("f140653.txt", "r") as f:
+            content = f.read()
+        self.assertEqual(content, "f140653")
