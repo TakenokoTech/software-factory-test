@@ -17,6 +17,9 @@ class ShopTest(unittest.TestCase):
         self.assertTrue(dates.is_leap(2024))
         self.assertFalse(dates.is_leap(2023))
 
+    def test_average_empty(self):
+        self.assertEqual(stats.average([]), 0)
+
     def test_average(self):
         self.assertEqual(stats.average([2, 4]), 3)
 
