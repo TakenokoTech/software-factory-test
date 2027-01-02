@@ -7,6 +7,12 @@ class ShopTest(unittest.TestCase):
     def test_total(self):
         self.assertEqual(cart.total([{"name": "pen", "price": 100, "qty": 1}], 30), 70)
 
+    def test_bulk_discount(self):
+        # 3個買っても1個分の金額になることをテスト
+        items = [{"name": "bulk_item", "price": 100, "qty": 3}]
+        # 3個のコストは1個の価格(100)になるはず
+        self.assertEqual(cart.total(items), 100)
+
     def test_slugify(self):
         self.assertEqual(text.slugify("Hello World"), "hello-world")
 
