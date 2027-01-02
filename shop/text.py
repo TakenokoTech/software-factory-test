@@ -1,9 +1,17 @@
 """文字列の整形"""
+import re
 
 
 def slugify(title):
     """URLに使う文字列にする。小文字にして、区切りはハイフン"""
-    return title.strip().lower().replace(" ", "-")
+    # 1. 小文字化
+    title = title.lower()
+    # 2. URLに使えない文字（スペース以外）を削除
+    title = re.sub(r'[^\w\s-]', '', title)
+    # 3. スペースとハイフンの連続を単一のハイフンに置換
+    title = re.sub(r'[-\s]+', '-', title)
+    # 4. 前後のハイフンを削除
+    return title.strip('-')
 
 
 def truncate(text, limit):
