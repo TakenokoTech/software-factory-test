@@ -19,6 +19,7 @@ class ShopTest(unittest.TestCase):
 
     def test_average(self):
         self.assertEqual(stats.average([2, 4]), 3)
+        self.assertEqual(stats.average([]), 0)
 
 
 if __name__ == "__main__":
