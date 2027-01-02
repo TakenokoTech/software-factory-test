@@ -25,3 +25,5 @@ if __name__ == "__main__":
     unittest.main()
     def test_average_empty_list(self):
         self.assertEqual(stats.average([]), 0)
+    def test_average_empty_list(self):
+        self.assertEqual(stats.average([]), 0)
