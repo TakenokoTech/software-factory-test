@@ -7,6 +7,11 @@ class ShopTest(unittest.TestCase):
     def test_total(self):
         self.assertEqual(cart.total([{"name": "pen", "price": 100, "qty": 1}], 30), 70)
 
+    def test_multiple_quantity_total(self):
+        # 100 yen item, quantity 3. Total should be 300 yen.
+        items = [{"name": "item", "price": 100, "qty": 3}]
+        self.assertEqual(cart.total(items), 300)
+
     def test_slugify(self):
         self.assertEqual(text.slugify("Hello World"), "hello-world")
 
