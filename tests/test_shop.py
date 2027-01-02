@@ -7,6 +7,11 @@ class ShopTest(unittest.TestCase):
     def test_total(self):
         self.assertEqual(cart.total([{"name": "pen", "price": 100, "qty": 1}], 30), 70)
 
+    def test_three_for_one_discount(self):
+        # 3 items of price 100, 1 each. Total quantity = 3. Discount = 100. Expected total = 200.
+        items = [{"name": "itemA", "price": 100, "qty": 1}, {"name": "itemB", "price": 100, "qty": 1}, {"name": "itemC", "price": 100, "qty": 1}]
+        self.assertEqual(cart.get_final_price(items), 200)
+
     def test_slugify(self):
         self.assertEqual(text.slugify("Hello World"), "hello-world")
 
