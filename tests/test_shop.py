@@ -14,8 +14,11 @@ class ShopTest(unittest.TestCase):
         self.assertEqual(text.truncate("abcdef", 4), "abc…")
 
     def test_leap(self):
-        self.assertTrue(dates.is_leap(2024))
-        self.assertFalse(dates.is_leap(2023))
+        # Test cases for leap years
+        self.assertTrue(dates.is_leap(2000)) # Divisible by 400
+        self.assertTrue(dates.is_leap(2024)) # Divisible by 4 but not 100
+        self.assertFalse(dates.is_leap(1900)) # Divisible by 100 but not 400
+        self.assertFalse(dates.is_leap(2023)) # Not divisible by 4
 
     def test_average(self):
         self.assertEqual(stats.average([2, 4]), 3)
