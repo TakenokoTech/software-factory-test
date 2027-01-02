@@ -23,3 +23,5 @@ class ShopTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+    def test_slugify_multiple_spaces(self):
+        self.assertEqual(text.slugify("Hello   World"), "hello-world")
